@@ -28,7 +28,7 @@ export function Board() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
-    <div className="board-root relative min-h-screen pb-28">
+    <div className="board-root relative min-h-screen pb-32">
       <ThemeApplier />
       <div className="atmosphere pointer-events-none absolute inset-0" />
 
@@ -62,7 +62,7 @@ export function Board() {
         </div>
       </header>
 
-      <main className="relative z-10 mx-auto max-w-7xl px-3 pt-4 md:px-6 md:pt-6">
+      <main className="relative z-10 mx-auto max-w-7xl px-3 pb-8 pt-4 md:px-6 md:pt-6">
         {!hydrated ? (
           <div className="glass-panel flex min-h-[40vh] items-center justify-center rounded-2xl border border-[var(--border)]">
             <p className="font-mono text-xs text-[var(--text-muted)]">

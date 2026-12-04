@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { MapPin, Plus, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBoard } from "@/context/BoardContext";
 import { chaosHoverLift, chaosRotation, chaosSpring } from "@/lib/chaos";
 import type { Memory } from "@/lib/types";
@@ -20,6 +20,15 @@ const HINT_GRADIENTS: Record<string, string> = {
 export function MemoriesCanvas() {
   const { data, chaosFactor, addMemory } = useBoard();
   const [active, setActive] = useState<Memory | null>(null);
+
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActive(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active]);
 
   return (
     <>
@@ -43,8 +52,8 @@ export function MemoriesCanvas() {
           </button>
         }
       >
-        <div className="relative min-h-[280px] md:min-h-[320px]">
-          <div className="flex flex-wrap justify-center gap-4 md:gap-2 md:px-4">
+        <div className="relative">
+          <div className="flex flex-wrap justify-center gap-4 pb-2 md:gap-2 md:px-4">
             {data.memories.map((memory, index) => {
               const rot = chaosRotation(memory.rotation, chaosFactor);
               const overlap = chaosFactor > 0.15 ? -index * 6 * chaosFactor : 0;
@@ -104,7 +113,7 @@ export function MemoriesCanvas() {
       <AnimatePresence>
         {active ? (
           <motion.div
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[85] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

@@ -29,7 +29,7 @@ export function AppDock() {
   const { settings } = useBoard();
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center pb-4 md:pb-6">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center pb-4 md:pb-6">
       <motion.nav
         aria-label="Favorite apps"
         className="pointer-events-auto flex items-end gap-1 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2.5 py-2 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-md md:gap-1.5 md:px-3"

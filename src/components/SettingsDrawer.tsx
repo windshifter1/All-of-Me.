@@ -94,6 +94,7 @@ export function SettingsDrawer({ open, onOpenChange }: SettingsDrawerProps) {
               </div>
               <button
                 type="button"
+                aria-label="Close settings"
                 onClick={() => onOpenChange(false)}
                 className="rounded-lg border border-[var(--border)] p-2 hover:bg-white/5"
               >
